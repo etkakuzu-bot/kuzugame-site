@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuzu Game — Kuzu Yapım</title>
+  <meta name="description" content="kuzugame.com.tr — Kuzu Yapım oyun projeleri, ücretsiz kitaplar, Oyun Üssü ve Google Play kapalı test destek ekibi çağrısı." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090c0a;
+      --surface: #0f1511;
+      --surface-2: #141d17;
+      --green: #68d388;
+      --green-muted: #4ca86a;
+      --green-soft: rgba(104, 211, 136, 0.09);
+      --border: rgba(104, 211, 136, 0.22);
+      --radius: 12px;
+      --max: 920px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background-color: var(--bg);
+      color: var(--green);
+      line-height: 1.78;
+      padding: 28px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+      color: var(--green);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--border);
+      margin-left: 8px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--green);
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Share Tech Mono", monospace;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      line-height: 1.25;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--green);
+      opacity: 0.92;
+      max-width: 68ch;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .action-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .action-note {
+      font-size: 0.78rem;
+      opacity: 0.82;
+      padding-left: 2px;
+    }
+
+    button, .btn {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--green-soft);
+      color: var(--green);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    button:hover, .btn:hover {
+      background: rgba(104, 211, 136, 0.16);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+
+    section.card h2 {
+      font-family: "Share Tech Mono", monospace;
+      font-size: 1.35rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    section.card p {
+      color: var(--green);
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    section.card p + p { margin-top: 10px; }
+
+    ul.notes, ol.book-list {
+      margin-top: 12px;
+      padding-left: 20px;
+      font-size: 0.93rem;
+      opacity: 0.92;
+    }
+
+    ul.notes li, ol.book-list li { margin-bottom: 10px; }
+
+    .book-list a {
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 6px;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      border-left: 3px solid var(--green-muted);
+      font-size: 0.9rem;
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.86rem;
+      opacity: 0.78;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        kuzugame.com.tr<span class="badge">Kuzu Yapım</span>
+      </div>
+      <nav>
+        <a href="#oyunlar">Oyunlar</a>
+        <a href="./oyun_ussu/">Oyun Üssü</a>
+        <a href="#kitaplar">Kitaplar</a>
+        <a href="#play-store">Play Test</a>
+        <a href="#gizlilik">Gizlilik</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>&gt; Kuzu Game — Kuzu Yapım</h1>
+        <p>
+          <strong>kuzugame.com.tr</strong>’nin sade terminal açılışı. Play Store’da sadece
+          oyunlarımızın olduğunu düşünmeyin; yayında olan üç ücretsiz kitabımız da var.
+          Tek alan adı üzerinden <code>/oyun_ussu</code> gibi alt bölümler açarak projelerimizi
+          düzenli tutuyoruz.
+        </p>
+        <div class="actions">
+          <button type="button" id="gamesBtn">Oyunları Gör</button>
+          <div class="action-item">
+            <button type="button" id="booksBtn">Kitaplarımı Gör</button>
+            <span class="action-note">Yapay zeka ile yaptım.</span>
+          </div>
+          <a class="btn" href="./oyun_ussu/">Oyun Üssü’nü Ziyaret Et</a>
+          <a class="btn" href="#play-store">Destek Ekibi Bilgisi</a>
+        </div>
+
+        <div class="status-box" id="gamesBox" role="status" aria-live="polite">
+          <strong>Oyun Listesi:</strong> Şu anlık oyun yok. Emek verdiğimiz
+          <strong>Oyun Üssü</strong> projesi için ayrı sayfa (<code>/oyun_ussu</code>) planlandı;
+          yayınlanabilir paketler hazırlandıkça buraya eklenecek.
+        </div>
+
+        <div class="status-box" id="booksBox" role="status" aria-live="polite">
+          <strong>Google Play Kitapları (Ücretsiz):</strong> Yapay zeka ile yaptım.
+          <ol class="book-list">
+            <li>
+              Minik Bulut ve Kayıp Renkler —
+              <a href="https://play.google.com/store/books/details/Et_Ku_Minik_Bulut_ve_Kay%C4%B1p_Renkler?id=qbYIEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">Play Store Sayfası</a>
+            </li>
+            <li>
+              Okulun Esrarengiz Olayları —
+              <a href="https://play.google.com/store/books/details/Et_Ku_Okulun_Esrarengiz_Olaylar%C4%B1?id=654jEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">Play Store Sayfası</a>
+            </li>
+            <li>
+              Kayıp Gemi - Sinyal Yok —
+              <a href="https://play.google.com/store/books/details/Etka_Kuzu_Kay%C4%B1p_Gemi_Sinyal_Yok?id=YX0kEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">Play Store Sayfası</a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card" id="kitaplar">
+        <h2>Play Store’daki Kitaplar (Sadece Oyun Yok)</h2>
+        <p>
+          Kuzu Yapım hesabında yalnızca oyun aramayın; üç kitabımız da Google Play’de
+          ücretsiz olarak yayında. (Yapay zeka ile yaptım.)
+        </p>
+        <ol class="book-list">
+          <li>
+            <strong>Minik Bulut ve Kayıp Renkler</strong> — Ücretsiz
+            <a href="https://play.google.com/store/books/details/Et_Ku_Minik_Bulut_ve_Kay%C4%B1p_Renkler?id=qbYIEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">İncele</a>
+          </li>
+          <li>
+            <strong>Okulun Esrarengiz Olayları</strong> — Ücretsiz
+            <a href="https://play.google.com/store/books/details/Et_Ku_Okulun_Esrarengiz_Olaylar%C4%B1?id=654jEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">İncele</a>
+          </li>
+          <li>
+            <strong>Kayıp Gemi - Sinyal Yok</strong> — Ücretsiz
+            <a href="https://play.google.com/store/books/details/Etka_Kuzu_Kay%C4%B1p_Gemi_Sinyal_Yok?id=YX0kEgAAQBAJ&hl=tr" target="_blank" rel="noopener noreferrer">İncele</a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card" id="oyunlar">
+        <h2>Oyunlar ve Alt Sayfa Yapısı</h2>
+        <p>
+          Şu anlık vitrinde yayınlanmış bir oyun yok. Ayrı bir domain ücreti ödemeden
+          projelerimizi klasör mantığıyla ayırıyoruz:
+        </p>
+        <ul class="notes">
+          <li><strong>Ana Vitrin:</strong> <code>kuzugame.com.tr</code></li>
+          <li><strong>Öne Çıkan Proje:</strong> <code>kuzugame.com.tr/oyun_ussu</code> (Oyun Üssü)</li>
+        </ul>
+      </section>
+
+      <section class="card" id="play-store">
+        <h2>Google Play Yayını İçin Destek Ekibi</h2>
+        <p>
+          <strong>Kuzu Yapım</strong> hesabıyla uygulamaları Google Play Store’da kalıcı
+          olarak yayınlayabilmemiz için yayın öncesi kapalı test aşamasını tamamlamamız
+          gerekiyor. Bu süreçte oyunu kurup deneyecek gerçek bir destek ekibine ihtiyacımız var.
+        </p>
+        <ul class="notes">
+          <li><strong>Amaç:</strong> Hataları, ekran uyumsuzluklarını ve çökme kayıtlarını yayından önce yakalamak.</li>
+          <li><strong>Beklenti:</strong> Android cihazlarla teste katılım, kısa geri bildirim ve raporlama.</li>
+          <li><strong>Sıradaki adım:</strong> Test bağlantıları ve destek e-postası bu sayfada duyurulacak.</li>
+        </ul>
+        <div class="callout">
+          Kapalı test kadrosu için gönüllü test cihazı ve geri bildirim desteği aranıyor.
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Oyun Üssü</h2>
+          <p>
+            Üzerinde ciddi emek bulunan ana proje. İleride ekran görüntüleri, sürüm notları
+            ve indirme/test bağlantıları <code>/oyun_ussu</code> altında toplanacak.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Kuzu Yapım</h2>
+          <p>
+            Aile desteği, emek ve sabırla kurulan geliştirici kimliği. Mağaza vitrininde
+            net bir marka ve iletişim noktası.
+          </p>
+        </section>
+      </div>
+
+      <section class="card" id="hikaye">
+        <h2>Atölye &amp; Hikâye</h2>
+        <p>
+          Kod ve oyun tasarımı; evdeki günlük hayat, ders notları, donanım denemeleri ve
+          aile içi üretkenlikle birlikte yürüyor. İlk adım her zaman çalışan bir sayfa.
+        </p>
+      </section>
+
+      <section class="card" id="gizlilik">
+        <h2>Gizlilik (Taslak)</h2>
+        <p>
+          Bu başlangıç sayfası reklam çerezi toplamaz. Yayınlanacak her uygulama için ayrı
+          gizlilik metinleri bu alan adı altında paylaşılacaktır.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year">2026</span> Kuzu Yapım · kuzugame.com.tr
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const gamesBtn = document.getElementById("gamesBtn");
+    const gamesBox = document.getElementById("gamesBox");
+    const booksBtn = document.getElementById("booksBtn");
+    const booksBox = document.getElementById("booksBox");
+
+    gamesBtn.addEventListener("click", () => {
+      const isOpen = gamesBox.style.display === "block";
+      gamesBox.style.display = isOpen ? "none" : "block";
+    });
+
+    booksBtn.addEventListener("click", () => {
+      const isOpen = booksBox.style.display === "block";
+      booksBox.style.display = isOpen ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
